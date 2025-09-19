@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Conflicts</title>
+<style>
+body { font-family: Arial, sans-serif; margin: 2em; }
+.conflict { border: 1px solid #ccc; padding: 1em; margin-bottom: 1em; border-radius: 6px; }
+.reason { color: red; font-weight: bold; }
+</style>
+</head>
+<body>
+<h1>Detected Conflicts</h1>
+
+
+{% if conflicts %}
+{% for c in conflicts %}
+<div class="conflict">
+<p><strong>Doc {{c.left.doc_id}}:</strong> {{c.left.sentence}}</p>
+<p><strong>Doc {{c.right.doc_id}}:</strong> {{c.right.sentence}}</p>
+<p class="reason">Reason: {{c.reason}}</p>
+<p>Suggestion: {{c.suggestion}}</p>
+</div>
+{% endfor %}
+{% else %}
+<p>No conflicts detected.</p>
+{% endif %}
+
+
+<p><a href="/">Back to Home</a></p>
+</body>
+</html>

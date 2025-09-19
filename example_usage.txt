@@ -1,0 +1,4 @@
+1) Run: `python app.py`
+2) Open browser at `http://127.0.0.1:5000/`
+3) Upload documents via the web form.
+4) Click **View Conflicts** to see detected contradictions.
